@@ -2,6 +2,9 @@
 
 class acf_field_address extends acf_field {
 
+  /** @var ACFAddressPluginHelper */
+  public $helper;
+
   public function __construct(ACFAddressPluginHelper $helper) {
 
     $this->helper = $helper;
