@@ -44,7 +44,9 @@ class ACFAddressPluginHelper
 
     $options = json_decode( $field['address_options'] );
 
-    $value = array_filter($value);
+    $value = array_filter($value, function ( $part ) {
+      return ! empty( $part ) || $part === '0' || $part === 0;
+    });
 
     if(empty($value)) {
       return $html;
@@ -68,7 +70,7 @@ class ACFAddressPluginHelper
 
         $html .= isset($value[ $key ]) ? $value[ $key ] : '';
 
-        if ( $options->{$key}->separator !== '' ) {
+        if ( isset( $value[ $key ] ) && $options->{$key}->separator !== '' ) {
           $html .= $options->{$key}->separator;
         }
 
